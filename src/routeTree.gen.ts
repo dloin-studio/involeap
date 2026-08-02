@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SubmitEventRouteImport } from './routes/submit.event'
+import { Route as SubmitOpportunityRouteImport } from './routes/submit.opportunity'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const SubmitEventRoute = SubmitEventRouteImport.update({
   path: '/submit/event',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubmitOpportunityRoute = SubmitOpportunityRouteImport.update({
+  id: '/submit/opportunity',
+  path: '/submit/opportunity',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/submit/event': typeof SubmitEventRoute
+  '/submit/opportunity': typeof SubmitOpportunityRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/submit/event': typeof SubmitEventRoute
+  '/submit/opportunity': typeof SubmitOpportunityRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/submit/event': typeof SubmitEventRoute
+  '/submit/opportunity': typeof SubmitOpportunityRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/submit/event'
+  fullPaths: '/' | '/submit/event' | '/submit/opportunity'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/submit/event'
-  id: '__root__' | '/' | '/submit/event'
+  to: '/' | '/submit/event' | '/submit/opportunity'
+  id: '__root__' | '/' | '/submit/event' | '/submit/opportunity'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SubmitEventRoute: typeof SubmitEventRoute
+  SubmitOpportunityRoute: typeof SubmitOpportunityRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubmitEventRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/submit/opportunity': {
+      id: '/submit/opportunity'
+      path: '/submit/opportunity'
+      fullPath: '/submit/opportunity'
+      preLoaderRoute: typeof SubmitOpportunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SubmitEventRoute: SubmitEventRoute,
+  SubmitOpportunityRoute: SubmitOpportunityRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
