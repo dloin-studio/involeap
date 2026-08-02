@@ -14,16 +14,126 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      submissions: {
+        Row: {
+          admin_notes: string | null
+          application_deadline: string | null
+          application_open_date: string | null
+          application_status: string | null
+          category: string | null
+          contact_email: string | null
+          created_at: string
+          duration: string | null
+          eligible_countries: string | null
+          end_at: string | null
+          event_format: string | null
+          id: string
+          image_url: string | null
+          languages: string | null
+          long_description: string | null
+          organizer: string | null
+          registration_url: string | null
+          review_state: string
+          short_description: string | null
+          slug: string | null
+          start_at: string | null
+          status: string
+          submission_type: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          application_deadline?: string | null
+          application_open_date?: string | null
+          application_status?: string | null
+          category?: string | null
+          contact_email?: string | null
+          created_at?: string
+          duration?: string | null
+          eligible_countries?: string | null
+          end_at?: string | null
+          event_format?: string | null
+          id?: string
+          image_url?: string | null
+          languages?: string | null
+          long_description?: string | null
+          organizer?: string | null
+          registration_url?: string | null
+          review_state?: string
+          short_description?: string | null
+          slug?: string | null
+          start_at?: string | null
+          status?: string
+          submission_type: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          admin_notes?: string | null
+          application_deadline?: string | null
+          application_open_date?: string | null
+          application_status?: string | null
+          category?: string | null
+          contact_email?: string | null
+          created_at?: string
+          duration?: string | null
+          eligible_countries?: string | null
+          end_at?: string | null
+          event_format?: string | null
+          id?: string
+          image_url?: string | null
+          languages?: string | null
+          long_description?: string | null
+          organizer?: string | null
+          registration_url?: string | null
+          review_state?: string
+          short_description?: string | null
+          slug?: string | null
+          start_at?: string | null
+          status?: string
+          submission_type?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +260,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const
