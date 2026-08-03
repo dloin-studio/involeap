@@ -15,7 +15,7 @@ export const eventSchema = z.object({
   long_description: z.string().trim().min(20, "Add a full description").max(8000),
   organizer: z.string().trim().min(2, "Organizer club is required").max(150),
   contact_email: z.string().trim().email("Enter a valid email").max(255),
-  start_at: z.string().trim().min(1, "Date & time is required"),
+  start_at: z.string().trim().min(1, "Date is required"),
   duration: z.string().trim().max(120).optional().or(z.literal("")),
   end_at: z.string().trim().optional().or(z.literal("")),
   event_format: z.enum(["In person", "Online", "Hybrid"]),

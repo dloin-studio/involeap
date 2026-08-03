@@ -210,11 +210,11 @@ function SubmitEvent() {
           </Field>
         </FormSection>
 
-        <FormSection title="Date & time">
-          <Field label="Date & time" required>
+        <FormSection title="Dates">
+          <Field label="Date" required>
             <input
               className="field-control"
-              type="datetime-local"
+              type="date"
               value={form.start_at}
               onChange={(e) => set("start_at", e.target.value)}
             />
@@ -229,10 +229,10 @@ function SubmitEvent() {
             />
             <FieldError message={errors["duration"]} />
           </Field>
-          <Field label="Ending date & time">
+          <Field label="Ending date">
             <input
               className="field-control"
-              type="datetime-local"
+              type="date"
               value={form.end_at ?? ""}
               onChange={(e) => set("end_at", e.target.value)}
             />
