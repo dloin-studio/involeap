@@ -31,6 +31,7 @@ type Submission = {
   slug: string | null;
   category: string | null;
   image_url: string | null;
+  image_path: string | null;
   short_description: string | null;
   long_description: string | null;
   organizer: string | null;
@@ -49,6 +50,35 @@ type Submission = {
   review_state: string;
   created_at: string;
 };
+
+function UploadedImage({ path, title }: { path: string; title: string }) {
+  const [url, setUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void supabase.storage
+      .from("submission-images")
+      .createSignedUrl(path, 60 * 60 * 24 * 7)
+      .then(({ data }) => {
+        if (active) setUrl(data?.signedUrl ?? null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [path]);
+
+  if (!url) return null;
+  return (
+    <a href={url} target="_blank" rel="noreferrer noopener" className="shrink-0">
+      <img
+        src={url}
+        alt={`Uploaded cover for ${title}`}
+        loading="lazy"
+        className="h-20 w-32 rounded-md object-cover"
+      />
+    </a>
+  );
+}
 
 function AdminPage() {
   const navigate = useNavigate();
@@ -314,7 +344,9 @@ function SubmissionCard({
             {row.short_description}
           </p>
         </div>
-        {row.image_url ? (
+        {row.image_path ? (
+          <UploadedImage path={row.image_path} title={row.title} />
+        ) : row.image_url ? (
           <img
             src={row.image_url}
             alt={`Submitted cover for ${row.title}`}

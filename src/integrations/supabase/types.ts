@@ -28,6 +28,7 @@ export type Database = {
           end_at: string | null
           event_format: string | null
           id: string
+          image_path: string | null
           image_url: string | null
           languages: string | null
           long_description: string | null
@@ -55,6 +56,7 @@ export type Database = {
           end_at?: string | null
           event_format?: string | null
           id?: string
+          image_path?: string | null
           image_url?: string | null
           languages?: string | null
           long_description?: string | null
@@ -82,6 +84,7 @@ export type Database = {
           end_at?: string | null
           event_format?: string | null
           id?: string
+          image_path?: string | null
           image_url?: string | null
           languages?: string | null
           long_description?: string | null
