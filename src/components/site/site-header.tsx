@@ -11,9 +11,9 @@ const navItems = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-[2px] py-4">
         
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2 pl-0">
           <img 
             src={logo} 
             alt="Involeap Logo" 
