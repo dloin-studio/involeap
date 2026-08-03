@@ -253,9 +253,9 @@ function SubmissionCard({
         ["Category", row.category],
         ["Organizer club", row.organizer],
         ["Contact", row.contact_email],
-        ["Date & time", formatDateTime(row.start_at)],
+        ["Date", formatDate(row.start_at)],
         ["Duration", row.duration],
-        ["Ending date", formatDateTime(row.end_at)],
+        ["Ending date", formatDate(row.end_at)],
         ["Event type", row.event_format],
         ["Status", row.status],
         ["Language(s)", row.languages],
@@ -410,4 +410,11 @@ function formatDateTime(value: string | null) {
     dateStyle: "medium",
     timeStyle: "short",
   });
+}
+
+function formatDate(value: string | null) {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString(undefined, { dateStyle: "medium" });
 }
