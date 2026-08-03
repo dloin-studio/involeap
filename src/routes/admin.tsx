@@ -344,7 +344,9 @@ function SubmissionCard({
             {row.short_description}
           </p>
         </div>
-        {row.image_url ? (
+        {row.image_path ? (
+          <UploadedImage path={row.image_path} title={row.title} />
+        ) : row.image_url ? (
           <img
             src={row.image_url}
             alt={`Submitted cover for ${row.title}`}
