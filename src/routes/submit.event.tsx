@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
 import { Field, FormSection } from "@/components/site/form-fields";
+import { ImageUpload } from "@/components/site/image-upload";
 import { eventSchema, slugify, type EventInput } from "@/lib/submissions";
 
 export const Route = createFileRoute("/submit/event")({
@@ -46,6 +47,7 @@ const emptyEvent: EventInput = {
 
 function SubmitEvent() {
   const [form, setForm] = useState<EventInput>(emptyEvent);
+  const [imagePath, setImagePath] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
@@ -72,6 +74,7 @@ function SubmitEvent() {
       slug: v.slug || slugify(v.title),
       category: v.category,
       image_url: v.image_url || null,
+      image_path: imagePath,
       short_description: v.short_description,
       long_description: v.long_description,
       organizer: v.organizer,
@@ -91,6 +94,7 @@ function SubmitEvent() {
     }
     setDone(true);
     setForm(emptyEvent);
+    setImagePath(null);
   }
 
   if (done) {
@@ -144,8 +148,15 @@ function SubmitEvent() {
             <FieldError message={errors["category"]} />
           </Field>
           <Field
-            label="Image link"
-            hint="A direct link to a poster or cover image (Drive, Imgur, your website…)."
+            label="Event image"
+            hint="Upload a square or 16:9 poster image, or a cover image for your event."
+            className="sm:col-span-2"
+          >
+            <ImageUpload value={imagePath} onChange={setImagePath} />
+          </Field>
+          <Field
+            label="Or paste an image link"
+            hint="Optional — use this instead if your poster is already online."
             className="sm:col-span-2"
           >
             <input

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
 import { Field, FormSection, FieldError } from "@/components/site/form-fields";
+import { ImageUpload } from "@/components/site/image-upload";
 import { opportunitySchema, slugify, type OpportunityInput } from "@/lib/submissions";
 
 export const Route = createFileRoute("/submit/opportunity")({
@@ -65,6 +66,7 @@ How to Apply
 
 function SubmitOpportunity() {
   const [form, setForm] = useState<OpportunityInput>(emptyOpportunity);
+  const [imagePath, setImagePath] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
@@ -91,6 +93,7 @@ function SubmitOpportunity() {
       slug: v.slug || slugify(v.title),
       category: v.category,
       image_url: v.image_url || null,
+      image_path: imagePath,
       short_description: v.short_description,
       long_description: v.long_description,
       organizer: v.organizer,
@@ -111,6 +114,7 @@ function SubmitOpportunity() {
     }
     setDone(true);
     setForm(emptyOpportunity);
+    setImagePath(null);
   }
 
   if (done) {
@@ -178,7 +182,18 @@ function SubmitOpportunity() {
             />
             <FieldError message={errors["category"]} />
           </Field>
-          <Field label="Image link" className="sm:col-span-2">
+          <Field
+            label="Opportunity image"
+            hint="Upload a square or 16:9 poster image, or a cover image for this opportunity."
+            className="sm:col-span-2"
+          >
+            <ImageUpload value={imagePath} onChange={setImagePath} />
+          </Field>
+          <Field
+            label="Or paste an image link"
+            hint="Optional — use this instead if the image is already online."
+            className="sm:col-span-2"
+          >
             <input
               className="field-control"
               value={form.image_url ?? ""}
