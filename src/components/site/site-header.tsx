@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import logo from "../assets/logo.png"; 
 
 const navItems = [
   { to: "/", label: "Home" },
@@ -11,11 +12,13 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+        
         <Link to="/" className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground font-display text-sm font-bold">
-            I
-          </span>
-          <span className="font-display text-lg font-bold text-primary">Involeap</span>
+          <img 
+            src={logo} 
+            alt="Involeap Logo" 
+            className="h-10 w-auto object-contain" 
+          />
         </Link>
 
         <nav className="-mx-1 flex max-w-full items-center gap-1 overflow-x-auto">
