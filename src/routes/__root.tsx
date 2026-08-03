@@ -80,20 +80,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Involeap Submissions — Share Events & Opportunities" },
+      { title: "Submit to Involeap — Events & Opportunities for Students" },
       {
         name: "description",
         content:
-          "Clubs and organizations submit events and opportunities to Involeap in minutes, no messy forms.",
+          "A simple submission portal for clubs: add your event or opportunity to Involeap in a few minutes and our team reviews it before publishing.",
       },
       { name: "author", content: "Involeap" },
-      { property: "og:title", content: "Involeap Submissions" },
+      { property: "og:title", content: "Submit to Involeap — Events & Opportunities for Students" },
       {
         property: "og:description",
-        content: "Submit your club event or opportunity to Involeap.",
+        content: "A simple submission portal for clubs: add your event or opportunity to Involeap in a few minutes and our team reviews it before publishing.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Submit to Involeap — Events & Opportunities for Students" },
+      { name: "twitter:description", content: "A simple submission portal for clubs: add your event or opportunity to Involeap in a few minutes and our team reviews it before publishing." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/02a75819-5a2d-4c82-9692-3ccc5c4ab37d/id-preview-5b0b75db--899a7268-0dbe-495b-9624-1163be15fa0f.lovable.app-1785723390397.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/02a75819-5a2d-4c82-9692-3ccc5c4ab37d/id-preview-5b0b75db--899a7268-0dbe-495b-9624-1163be15fa0f.lovable.app-1785723390397.png" },
     ],
     links: [
       {
@@ -106,7 +110,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@500;700;800&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,

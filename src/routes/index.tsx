@@ -10,10 +10,10 @@ export const Route = createFileRoute("/")({
         content:
           "A simple submission portal for clubs: add your event or opportunity to Involeap in a few minutes and our team reviews it before publishing.",
       },
-      { property: "og:title", content: "Submit to Involeap" },
+      { property: "og:title", content: "Submit to Involeap — Events & Opportunities for Students" },
       {
         property: "og:description",
-        content: "Clubs: add your events and opportunities to Involeap in minutes.",
+        content: "A simple submission portal for clubs: add your event or opportunity to Involeap in a few minutes and our team reviews it before publishing.",
       },
     ],
   }),
