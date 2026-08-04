@@ -4,8 +4,11 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
+    "predeploy": "npm run build:github",
+    "deploy": "gh-pages -d dist",
     "dev": "vite dev",
     "build": "vite build",
+    "build:github": "vite build && node scripts/prepare-gh-pages.mjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
@@ -78,11 +81,13 @@
     "eslint-plugin-prettier": "^5.2.6",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
+    "gh-pages": "^6.3.0",
     "globals": "^15.15.0",
     "nitro": "3.0.260603-beta",
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
     "vite": "^8.1.5"
-  }
+  },
+  "homepage": "https://dloin-studio.github.io/involeap"
 }
