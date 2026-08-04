@@ -13,13 +13,13 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-[2px] py-4">
         
-        <Link to="/" className="flex items-center gap-2 pl-0">
+        <a href="https://involeap.org" className="flex items-center gap-2 pl-0">
           <img 
             src={logoAsset.url} 
             alt="Involeap Logo" 
             className="h-10 w-auto object-contain" 
           />
-        </Link>
+        </a>
 
         <nav className="-mx-1 flex max-w-full items-center gap-1 overflow-x-auto">
           {navItems.map((item) => (
