@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/logo.png";
+import logoAsset from "@/assets/involeap-logo.png.asset.json";
 
 const navItems = [
   { to: "/", label: "Home" },
@@ -15,7 +15,7 @@ export function SiteHeader() {
         
         <Link to="/" className="flex items-center gap-2 pl-0">
           <img 
-            src={logo} 
+            src={logoAsset.url} 
             alt="Involeap Logo" 
             className="h-10 w-auto object-contain" 
           />
