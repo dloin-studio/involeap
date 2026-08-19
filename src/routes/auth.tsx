@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { toast } from "sonner";
-
 import { supabase } from "@/integrations/supabase/client";
 import { Field, FieldError } from "@/components/site/form-fields";
 
@@ -23,7 +21,6 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -43,32 +40,16 @@ function AuthPage() {
       return;
     }
     setBusy(true);
-    if (mode === "signin") {
-      const { error: signInError } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
-      setBusy(false);
-      if (signInError) {
-        setError("Wrong email or password.");
-        return;
-      }
-      navigate({ to: "/admin" });
-      return;
-    }
-
-    const { error: signUpError } = await supabase.auth.signUp({
+    const { error: signInError } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,
-      options: { emailRedirectTo: `${window.location.origin}/admin` },
     });
     setBusy(false);
-    if (signUpError) {
-      setError(signUpError.message);
+    if (signInError) {
+      setError("Wrong email or password.");
       return;
     }
-    toast.success("Account created. You can sign in now.");
-    setMode("signin");
+    navigate({ to: "/admin" });
   }
 
   return (
@@ -100,20 +81,9 @@ function AuthPage() {
           </Field>
           <FieldError message={error} />
           <button type="submit" className="btn-primary" disabled={busy}>
-            {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
+            {busy ? "Please wait…" : "Sign in"}
           </button>
         </form>
-
-        <button
-          type="button"
-          className="mt-4 text-sm font-semibold text-primary hover:underline"
-          onClick={() => {
-            setMode(mode === "signin" ? "signup" : "signin");
-            setError("");
-          }}
-        >
-          {mode === "signin" ? "First time? Create your admin account" : "I already have an account"}
-        </button>
       </div>
     </div>
   );
