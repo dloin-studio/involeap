@@ -5,6 +5,7 @@ const navItems = [
   { to: "/", label: "Home" },
   { to: "/submit/event", label: "Submit an event" },
   { to: "/submit/opportunity", label: "Submit an opportunity" },
+  { to: "/submit/club", label: "Submit a club" },
   { to: "/admin", label: "Submissions" },
 ] as const;
 
