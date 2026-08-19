@@ -27,21 +27,34 @@ export type Database = {
           eligible_countries: string | null
           end_at: string | null
           event_format: string | null
+          founded_on: string | null
           id: string
           image_path: string | null
           image_url: string | null
+          instagram_url: string | null
           languages: string | null
+          linkedin_url: string | null
           long_description: string | null
           organizer: string | null
+          organizer_photo_path: string | null
+          organizer_role: string | null
+          other_organizer_photo_paths: string[] | null
+          other_organizers: string | null
           registration_url: string | null
           review_state: string
+          server_link: string | null
+          server_type: string | null
           short_description: string | null
           slug: string | null
           start_at: string | null
           status: string
           submission_type: string
+          tagline: string | null
           title: string
+          twitter_url: string | null
           updated_at: string
+          website_url: string | null
+          youtube_url: string | null
         }
         Insert: {
           admin_notes?: string | null
@@ -55,21 +68,34 @@ export type Database = {
           eligible_countries?: string | null
           end_at?: string | null
           event_format?: string | null
+          founded_on?: string | null
           id?: string
           image_path?: string | null
           image_url?: string | null
+          instagram_url?: string | null
           languages?: string | null
+          linkedin_url?: string | null
           long_description?: string | null
           organizer?: string | null
+          organizer_photo_path?: string | null
+          organizer_role?: string | null
+          other_organizer_photo_paths?: string[] | null
+          other_organizers?: string | null
           registration_url?: string | null
           review_state?: string
+          server_link?: string | null
+          server_type?: string | null
           short_description?: string | null
           slug?: string | null
           start_at?: string | null
           status?: string
           submission_type: string
+          tagline?: string | null
           title: string
+          twitter_url?: string | null
           updated_at?: string
+          website_url?: string | null
+          youtube_url?: string | null
         }
         Update: {
           admin_notes?: string | null
@@ -83,21 +109,34 @@ export type Database = {
           eligible_countries?: string | null
           end_at?: string | null
           event_format?: string | null
+          founded_on?: string | null
           id?: string
           image_path?: string | null
           image_url?: string | null
+          instagram_url?: string | null
           languages?: string | null
+          linkedin_url?: string | null
           long_description?: string | null
           organizer?: string | null
+          organizer_photo_path?: string | null
+          organizer_role?: string | null
+          other_organizer_photo_paths?: string[] | null
+          other_organizers?: string | null
           registration_url?: string | null
           review_state?: string
+          server_link?: string | null
+          server_type?: string | null
           short_description?: string | null
           slug?: string | null
           start_at?: string | null
           status?: string
           submission_type?: string
+          tagline?: string | null
           title?: string
+          twitter_url?: string | null
           updated_at?: string
+          website_url?: string | null
+          youtube_url?: string | null
         }
         Relationships: []
       }

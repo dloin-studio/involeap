@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as SubmitClubRouteImport } from './routes/submit.club'
 import { Route as SubmitEventRouteImport } from './routes/submit.event'
 import { Route as SubmitOpportunityRouteImport } from './routes/submit.opportunity'
 
@@ -30,6 +31,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubmitClubRoute = SubmitClubRouteImport.update({
+  id: '/submit/club',
+  path: '/submit/club',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SubmitEventRoute = SubmitEventRouteImport.update({
   id: '/submit/event',
   path: '/submit/event',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/submit/club': typeof SubmitClubRoute
   '/submit/event': typeof SubmitEventRoute
   '/submit/opportunity': typeof SubmitOpportunityRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/submit/club': typeof SubmitClubRoute
   '/submit/event': typeof SubmitEventRoute
   '/submit/opportunity': typeof SubmitOpportunityRoute
 }
@@ -60,19 +68,33 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/submit/club': typeof SubmitClubRoute
   '/submit/event': typeof SubmitEventRoute
   '/submit/opportunity': typeof SubmitOpportunityRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/auth' | '/submit/event' | '/submit/opportunity'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/auth'
+    | '/submit/club'
+    | '/submit/event'
+    | '/submit/opportunity'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/auth' | '/submit/event' | '/submit/opportunity'
+  to:
+    | '/'
+    | '/admin'
+    | '/auth'
+    | '/submit/club'
+    | '/submit/event'
+    | '/submit/opportunity'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/auth'
+    | '/submit/club'
     | '/submit/event'
     | '/submit/opportunity'
   fileRoutesById: FileRoutesById
@@ -81,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   AuthRoute: typeof AuthRoute
+  SubmitClubRoute: typeof SubmitClubRoute
   SubmitEventRoute: typeof SubmitEventRoute
   SubmitOpportunityRoute: typeof SubmitOpportunityRoute
 }
@@ -108,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/submit/club': {
+      id: '/submit/club'
+      path: '/submit/club'
+      fullPath: '/submit/club'
+      preLoaderRoute: typeof SubmitClubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/submit/event': {
       id: '/submit/event'
       path: '/submit/event'
@@ -129,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   AuthRoute: AuthRoute,
+  SubmitClubRoute: SubmitClubRoute,
   SubmitEventRoute: SubmitEventRoute,
   SubmitOpportunityRoute: SubmitOpportunityRoute,
 }
