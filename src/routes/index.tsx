@@ -1,5 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CalendarDays, GraduationCap, ArrowRight, CheckCircle2, Clock, Users } from "lucide-react";
+import {
+  CalendarDays,
+  GraduationCap,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Users,
+  Users2,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -58,12 +66,15 @@ function Index() {
             <Link to="/submit/opportunity" className="btn-secondary">
               Submit an opportunity
             </Link>
+            <Link to="/submit/club" className="btn-secondary">
+              Submit a club
+            </Link>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-16">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <Link to="/submit/event" className="surface-card-interactive block overflow-hidden">
             <div className="flex h-40 items-center justify-center bg-accent">
               <CalendarDays className="h-14 w-14 text-accent-foreground" />
@@ -98,6 +109,25 @@ function Index() {
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                 Open the opportunity form <ArrowRight className="h-4 w-4" />
+              </span>
+            </div>
+          </Link>
+
+          <Link to="/submit/club" className="surface-card-interactive block overflow-hidden">
+            <div className="flex h-40 items-center justify-center bg-accent">
+              <Users2 className="h-14 w-14 text-accent-foreground" />
+            </div>
+            <div className="p-6">
+              <span className="badge-category">Club</span>
+              <h2 className="mt-3 font-card text-xl font-extrabold text-foreground">
+                Your student club or organization
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Add your club profile: mission, activities, languages, social links and the
+                organizers behind it, so students can find and join you.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                Open the club form <ArrowRight className="h-4 w-4" />
               </span>
             </div>
           </Link>

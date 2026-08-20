@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { CalendarDays, GraduationCap, ExternalLink, Copy, RefreshCw } from "lucide-react";
+import { CalendarDays, GraduationCap, Users2, ExternalLink, Copy, RefreshCw } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { REVIEW_STATES, type ReviewState } from "@/lib/submissions";
@@ -47,6 +47,19 @@ type Submission = {
   application_open_date: string | null;
   application_deadline: string | null;
   application_status: string | null;
+  tagline: string | null;
+  founded_on: string | null;
+  instagram_url: string | null;
+  server_type: string | null;
+  server_link: string | null;
+  website_url: string | null;
+  linkedin_url: string | null;
+  twitter_url: string | null;
+  youtube_url: string | null;
+  organizer_role: string | null;
+  organizer_photo_path: string | null;
+  other_organizers: string | null;
+  other_organizer_photo_paths: string[] | null;
   review_state: string;
   created_at: string;
 };
@@ -85,7 +98,7 @@ function AdminPage() {
   const queryClient = useQueryClient();
   const [sessionChecked, setSessionChecked] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
-  const [typeFilter, setTypeFilter] = useState<"all" | "event" | "opportunity">("all");
+  const [typeFilter, setTypeFilter] = useState<"all" | "event" | "opportunity" | "club">("all");
   const [stateFilter, setStateFilter] = useState<"all" | ReviewState>("new");
 
   useEffect(() => {
@@ -200,6 +213,7 @@ function AdminPage() {
             ["all", "All types"],
             ["event", "Events"],
             ["opportunity", "Opportunities"],
+            ["club", "Clubs"],
           ]}
         />
         <FilterGroup
@@ -276,8 +290,29 @@ function SubmissionCard({
 }) {
   const [open, setOpen] = useState(false);
   const isEvent = row.submission_type === "event";
+  const isClub = row.submission_type === "club";
 
-  const details: [string, string | null][] = isEvent
+  const details: [string, string | null][] = isClub
+    ? [
+        ["Slug", row.slug],
+        ["Category", row.category],
+        ["Tagline", row.tagline],
+        ["Founded on", row.founded_on],
+        ["In person / online", row.event_format],
+        ["Language(s)", row.languages],
+        ["Contact", row.contact_email],
+        ["Instagram", row.instagram_url],
+        ["Server type", row.server_type],
+        ["Server link", row.server_link],
+        ["Website", row.website_url],
+        ["LinkedIn", row.linkedin_url],
+        ["Twitter / X", row.twitter_url],
+        ["YouTube", row.youtube_url],
+        ["Main organizer", row.organizer],
+        ["Organizer role", row.organizer_role],
+        ["Other organizers", row.other_organizers],
+      ]
+    : isEvent
     ? [
         ["Slug", row.slug],
         ["Category", row.category],
@@ -327,12 +362,14 @@ function SubmissionCard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="badge-category inline-flex items-center gap-1">
-              {isEvent ? (
+              {isClub ? (
+                <Users2 className="h-3.5 w-3.5" />
+              ) : isEvent ? (
                 <CalendarDays className="h-3.5 w-3.5" />
               ) : (
                 <GraduationCap className="h-3.5 w-3.5" />
               )}
-              {isEvent ? "Event" : "Opportunity"}
+              {isClub ? "Club" : isEvent ? "Event" : "Opportunity"}
             </span>
             <ReviewBadge state={row.review_state} />
             <span className="text-xs text-muted-foreground">
@@ -381,9 +418,26 @@ function SubmissionCard({
       </div>
 
       {open ? (
-        <pre className="mt-5 max-h-96 overflow-auto whitespace-pre-wrap rounded-md bg-surface p-4 text-sm leading-relaxed text-foreground">
-          {row.long_description}
-        </pre>
+        <>
+          <pre className="mt-5 max-h-96 overflow-auto whitespace-pre-wrap rounded-md bg-surface p-4 text-sm leading-relaxed text-foreground">
+            {row.long_description}
+          </pre>
+          {row.organizer_photo_path || row.other_organizer_photo_paths?.length ? (
+            <div className="mt-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Organizer photos
+              </p>
+              <div className="mt-2 flex flex-wrap gap-3">
+                {[
+                  ...(row.organizer_photo_path ? [row.organizer_photo_path] : []),
+                  ...(row.other_organizer_photo_paths ?? []),
+                ].map((path) => (
+                  <UploadedImage key={path} path={path} title={row.title} />
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </>
       ) : null}
 
       <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-divider pt-5">
