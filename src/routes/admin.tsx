@@ -290,8 +290,29 @@ function SubmissionCard({
 }) {
   const [open, setOpen] = useState(false);
   const isEvent = row.submission_type === "event";
+  const isClub = row.submission_type === "club";
 
-  const details: [string, string | null][] = isEvent
+  const details: [string, string | null][] = isClub
+    ? [
+        ["Slug", row.slug],
+        ["Category", row.category],
+        ["Tagline", row.tagline],
+        ["Founded on", row.founded_on],
+        ["In person / online", row.event_format],
+        ["Language(s)", row.languages],
+        ["Contact", row.contact_email],
+        ["Instagram", row.instagram_url],
+        ["Server type", row.server_type],
+        ["Server link", row.server_link],
+        ["Website", row.website_url],
+        ["LinkedIn", row.linkedin_url],
+        ["Twitter / X", row.twitter_url],
+        ["YouTube", row.youtube_url],
+        ["Main organizer", row.organizer],
+        ["Organizer role", row.organizer_role],
+        ["Other organizers", row.other_organizers],
+      ]
+    : isEvent
     ? [
         ["Slug", row.slug],
         ["Category", row.category],
@@ -341,12 +362,14 @@ function SubmissionCard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="badge-category inline-flex items-center gap-1">
-              {isEvent ? (
+              {isClub ? (
+                <Users2 className="h-3.5 w-3.5" />
+              ) : isEvent ? (
                 <CalendarDays className="h-3.5 w-3.5" />
               ) : (
                 <GraduationCap className="h-3.5 w-3.5" />
               )}
-              {isEvent ? "Event" : "Opportunity"}
+              {isClub ? "Club" : isEvent ? "Event" : "Opportunity"}
             </span>
             <ReviewBadge state={row.review_state} />
             <span className="text-xs text-muted-foreground">
@@ -395,9 +418,26 @@ function SubmissionCard({
       </div>
 
       {open ? (
-        <pre className="mt-5 max-h-96 overflow-auto whitespace-pre-wrap rounded-md bg-surface p-4 text-sm leading-relaxed text-foreground">
-          {row.long_description}
-        </pre>
+        <>
+          <pre className="mt-5 max-h-96 overflow-auto whitespace-pre-wrap rounded-md bg-surface p-4 text-sm leading-relaxed text-foreground">
+            {row.long_description}
+          </pre>
+          {row.organizer_photo_path || row.other_organizer_photo_paths?.length ? (
+            <div className="mt-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Organizer photos
+              </p>
+              <div className="mt-2 flex flex-wrap gap-3">
+                {[
+                  ...(row.organizer_photo_path ? [row.organizer_photo_path] : []),
+                  ...(row.other_organizer_photo_paths ?? []),
+                ].map((path) => (
+                  <UploadedImage key={path} path={path} title={row.title} />
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </>
       ) : null}
 
       <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-divider pt-5">
