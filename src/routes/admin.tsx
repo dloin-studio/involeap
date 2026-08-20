@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { CalendarDays, GraduationCap, ExternalLink, Copy, RefreshCw } from "lucide-react";
+import { CalendarDays, GraduationCap, Users2, ExternalLink, Copy, RefreshCw } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { REVIEW_STATES, type ReviewState } from "@/lib/submissions";
@@ -47,6 +47,19 @@ type Submission = {
   application_open_date: string | null;
   application_deadline: string | null;
   application_status: string | null;
+  tagline: string | null;
+  founded_on: string | null;
+  instagram_url: string | null;
+  server_type: string | null;
+  server_link: string | null;
+  website_url: string | null;
+  linkedin_url: string | null;
+  twitter_url: string | null;
+  youtube_url: string | null;
+  organizer_role: string | null;
+  organizer_photo_path: string | null;
+  other_organizers: string | null;
+  other_organizer_photo_paths: string[] | null;
   review_state: string;
   created_at: string;
 };
@@ -85,7 +98,7 @@ function AdminPage() {
   const queryClient = useQueryClient();
   const [sessionChecked, setSessionChecked] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
-  const [typeFilter, setTypeFilter] = useState<"all" | "event" | "opportunity">("all");
+  const [typeFilter, setTypeFilter] = useState<"all" | "event" | "opportunity" | "club">("all");
   const [stateFilter, setStateFilter] = useState<"all" | ReviewState>("new");
 
   useEffect(() => {
@@ -200,6 +213,7 @@ function AdminPage() {
             ["all", "All types"],
             ["event", "Events"],
             ["opportunity", "Opportunities"],
+            ["club", "Clubs"],
           ]}
         />
         <FilterGroup
